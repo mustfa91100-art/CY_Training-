@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CY_Training</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+            body {
+                background-color: #0a0a0a; /* خلفية سوداء عميقة */
+                color: #39FF14; /* أخضر نيون */
+                font-family: 'Courier New', Courier, monospace;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+            }
+            .account-box {
+                background-color: rgba(20, 20, 20, 0.9);
+                padding: 40px;
+                border-radius: 10px;
+                border: 2px solid #39FF14; /* إطار نيون */
+                box-shadow: 0 0 20px #39FF14; /* توهج */
+                width: 100%;
+                max-width: 450px;
+            }
+            .btn-cyber {
+                background-color: #39FF14;
+                color: #000;
+                font-weight: bold;
+                border: none;
+                width: 100%;
+                transition: 0.3s;
+            }
+            .btn-cyber:hover {
+                background-color: #fff;
+                box-shadow: 0 0 15px #fff;
+            }
+            input.form-control {
+                background-color: #1a1a1a;
+                border: 1px solid #39FF14;
+                color: #39FF14;
+            }
+            input.form-control:focus {
+                background-color: #222;
+                color: #fff;
+                box-shadow: 0 0 5px #39FF14;
+                border-color: #39FF14;
+            }
+    </style>
+</head>
+<body>
+    <div class="account-box">
+        @RenderBody()
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

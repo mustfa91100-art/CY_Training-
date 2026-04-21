@@ -1,0 +1,225 @@
+﻿@model IEnumerable<CY_Training.Models.Mission>
+@{
+    Layout = null;
+    ViewData["Title"] = "Cyber Dashboard";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | CY_Training</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+            :root {
+                --bg-deep: #020617;
+                --card-glass: rgba(15, 23, 42, 0.7);
+                --accent-purple: #7c4dff;
+                --accent-blue: #3b82f6;
+                --text-dim: #94a3b8;
+            }
+
+            body {
+                background: radial-gradient(circle at top right, #0f172a, var(--bg-deep));
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                color: white;
+                min-height: 100vh;
+                margin: 0;
+                overflow-x: hidden;
+            }
+
+            /* شريط علوي أنيق */
+            .cyber-nav {
+                background: rgba(2, 6, 23, 0.8);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding: 15px 0;
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+
+            /* كرت الترحيب الرئيسي */
+            .welcome-surface {
+                background: linear-gradient(135deg, rgba(124, 77, 255, 0.1), rgba(59, 130, 246, 0.1));
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 30px;
+                padding: 50px;
+                margin-top: 40px;
+                backdrop-filter: blur(5px);
+            }
+
+            /* كروت الإحصائيات (Glass Cards) */
+            .stat-box {
+                background: var(--card-glass);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 24px;
+                padding: 30px;
+                transition: 0.4s;
+                height: 100%;
+            }
+
+                .stat-box:hover {
+                    transform: translateY(-10px);
+                    border-color: var(--accent-purple);
+                    box-shadow: 0 20px 40px rgba(124, 77, 255, 0.15);
+                }
+
+            .icon-circle {
+                width: 50px;
+                height: 50px;
+                background: rgba(124, 77, 255, 0.2);
+                color: var(--accent-purple);
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .stat-value {
+                font-size: 2.5rem;
+                font-weight: 800;
+                background: linear-gradient(to right, #fff, var(--accent-blue));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .btn-cyber-outline {
+                border: 1px solid var(--accent-blue);
+                color: var(--accent-blue);
+                border-radius: 12px;
+                padding: 10px 25px;
+                font-weight: 600;
+                transition: 0.3s;
+                text-decoration: none;
+            }
+
+                .btn-cyber-outline:hover {
+                    background: var(--accent-blue);
+                    color: white;
+                    box-shadow: 0 0 20px var(--accent-blue);
+                }
+
+            /* جدول النشاط */
+            .activity-log {
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 20px;
+                padding: 20px;
+                font-family: 'Courier New', Courier, monospace;
+                font-size: 0.85rem;
+                color: #10b981;
+            }
+    </style>
+</head>
+<body>
+
+    <nav class="cyber-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h4 class="m-0 fw-800">CY_<span style="color: var(--accent-purple);">TRAINING</span></h4>
+            <div class="d-flex gap-4 align-items-center">
+                <span class="small text-dim d-none d-md-block">System Status: <span class="text-success">● Optimal</span></span>
+                <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-outline-danger" style="border-radius: 10px;">Terminate Session</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-surface">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-4 fw-800 mb-3">Welcome, <span style="color: var(--accent-blue);">@(User.Identity.Name != null ? User.Identity.Name.Split('@')[0] : "Agent 01")</span> 🇮🇶</h1>
+                    <p class="lead text-dim mb-4">Your current security infrastructure is stable. You have @(Model != null ? Model.Count() : 0) training modules waiting for completion.</p>
+                    <div class="d-flex gap-3">
+                        <a asp-controller="Missions" asp-action="Create" class="btn-cyber-outline">+ Deploy Mission</a>
+                        <a href="#" class="text-white text-decoration-none pt-2 small">View Analytics ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-md-4">
+                <div class="stat-box">
+                    <div class="icon-circle">🛡️</div>
+                    <div class="text-dim small fw-bold text-uppercase">Network Nodes</div>
+                    <div class="stat-value">1,240</div>
+                    <div class="text-success small">↑ 12% Secured</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box">
+                    <div class="icon-circle">🎯</div>
+                    <div class="text-dim small fw-bold text-uppercase">Active Tasks</div>
+                    <div class="stat-value">@(Model != null ? Model.Count().ToString("D2") : "00")</div>
+                    <div class="progress mt-3" style="height: 5px; background: #1e293b;">
+                        <div class="progress-bar" style="width: 65%; background: var(--accent-purple);"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box">
+                    <div class="icon-circle">🏆</div>
+                    <div class="text-dim small fw-bold text-uppercase">Global Rank</div>
+                    <div class="stat-value">Elite</div>
+                    <div class="text-dim small">Top 2% of Operators</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h5 class="fw-bold mb-4">DEPLOYED_MISSIONS</h5>
+            <div class="row g-4">
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var mission in Model)
+                    {
+                        <div class="col-md-6">
+                            <a asp-controller="Missions" asp-action="Solve" asp-route-id="@mission.Id" style="text-decoration: none; display: block;">
+        
+                                <div class="stat-box" style="padding: 20px; border-left: 4px solid var(--accent-purple); cursor: pointer;">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge" style="background: var(--accent-purple);">@mission.Difficulty</span>
+                                        <span class="text-success fw-bold">@mission.Points PTS</span>
+                                    </div>
+            
+                                    <h5 class="fw-bold text-white m-0">@mission.Title</h5>
+                                    <p class="text-dim small mt-2 mb-3">@mission.Description</p>
+            
+                                    <div class="text-end">
+                                        <span class="btn-cyber-outline" style="font-size: 0.7rem; padding: 5px 15px; border: 1px solid var(--accent-blue); color: var(--accent-blue); border-radius: 8px;">
+                                            INITIALIZE MISSION ⚡
+                                        </span>
+                                    </div>
+                                </div>
+        
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="stat-box text-center py-4">
+                            <p class="text-dim m-0">No active missions found in Database. Click '+ Deploy Mission' above.</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="mt-5 mb-5">
+            <h5 class="fw-bold mb-4">RECENT_SYSTEM_LOGS</h5>
+            <div class="activity-log">
+                [22:59:10] HANDSHAKE_SUCCESS: Node Central-IQ<br>
+                [22:59:15] ENCRYPTION_ACTIVE: AES-256-GCM<br>
+                [23:00:01] <span class="text-white">USER_AUTHENTICATED: @(User.Identity.Name ?? "Agent_01") session initialized...</span><br>
+                [23:00:05] MONITORING: Perimeter secure.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
