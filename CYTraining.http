@@ -1,0 +1,6 @@
+@CYTraining_HostAddress = http://localhost:5008
+
+GET {{CYTraining_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

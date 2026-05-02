@@ -1,0 +1,9 @@
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\CYTraining.exe
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\appsettings.Development.json
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\appsettings.json
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\CYTraining.dll
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\CYTraining.deps.json
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\CYTraining.runtimeconfig.json
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\CYTraining.pdb
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\u\CYTraining\bin\Release\net10.0\publish\Microsoft.OpenApi.dll
